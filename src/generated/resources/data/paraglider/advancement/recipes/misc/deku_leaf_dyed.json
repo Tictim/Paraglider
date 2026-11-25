@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:deku_leaf_dyed"
+        "recipes": "paraglider:deku_leaf_dyed"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "minecraft:deku_leaf_dyed"
+      "paraglider:deku_leaf_dyed"
     ]
   }
 }

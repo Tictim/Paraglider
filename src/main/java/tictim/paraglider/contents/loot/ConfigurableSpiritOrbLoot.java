@@ -3,6 +3,7 @@ package tictim.paraglider.contents.loot;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import net.minecraft.core.Holder;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -15,6 +16,7 @@ import tictim.paraglider.config.FeatureCfg;
 import tictim.paraglider.contents.Contents;
 
 import java.util.Locale;
+import java.util.Optional;
 
 @NullMarked
 public class ConfigurableSpiritOrbLoot extends LootModifier {
@@ -24,8 +26,8 @@ public class ConfigurableSpiritOrbLoot extends LootModifier {
 
 	private final Type type;
 
-	public ConfigurableSpiritOrbLoot(LootItemCondition[] conditions, int priority, Type type) {
-		super(conditions, priority);
+	public ConfigurableSpiritOrbLoot(Optional<Holder<LootItemCondition>> condition, int priority, Type type) {
+		super(condition, priority);
 		this.type = type;
 	}
 

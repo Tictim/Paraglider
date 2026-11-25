@@ -1,19 +1,22 @@
 package datagen;
 
 import datagen.builder.StatueBargainBuilder;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.core.component.predicates.PotionsPredicate;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.PackOutput;
+import net.minecraft.data.recipes.BrewingRecipeBuilder;
+import net.minecraft.data.recipes.CustomCraftingRecipeBuilder;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.CookingBookCategory;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 import org.jspecify.annotations.NullMarked;
@@ -24,15 +27,13 @@ import tictim.paraglider.contents.ParagliderConfigCondition;
 import tictim.paraglider.contents.ParagliderTags;
 import tictim.paraglider.contents.recipe.WaterBottleIngredientType;
 
-import java.util.concurrent.CompletableFuture;
-
 import static datagen.builder.CosmeticRecipeBuilder.cosmetic;
 import static net.minecraft.data.recipes.SimpleCookingRecipeBuilder.*;
 
 @NullMarked
 public class RecipeGen extends RecipeProvider {
-	public RecipeGen(HolderLookup.Provider registries, RecipeOutput output) {
-		super(registries, output);
+	public RecipeGen(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput) {
+		super(recipeOutput, advancementOutput, ParagliderAPI.MODID);
 	}
 
 	@Override protected void buildRecipes() {
@@ -93,7 +94,7 @@ public class RecipeGen extends RecipeProvider {
 				.save(this.output, id("cosmetic/paraglider"));
 
 		cosmetic(RecipeCategory.MISC, contents.goddessStatueItem(),
-				tag(ParagliderTags.STATUES_GODDESS), tag(Tags.Items.COBBLESTONES))
+				tag(ParagliderTags.STATUES_GODDESS), tag(Tags.BlockItems.COBBLESTONES.item()))
 				.unlockedBy("has_goddess_statue", has(ParagliderTags.STATUES_GODDESS))
 				.save(this.output, id("cosmetic/goddess_statue"));
 		cosmetic(RecipeCategory.MISC, contents.kakarikoGoddessStatueItem(),
@@ -144,25 +145,49 @@ public class RecipeGen extends RecipeProvider {
 				.offerStaminaVessel(1)
 				.condition(ParagliderConfigCondition.STAMINA_VESSEL_ENABLED)
 				.save(this.output, id("horned_statue/buy_stamina_vessel"));
+
+		new BrewingRecipeBuilder(
+				PotionIngredient.of(Items.POTION, PotionsPredicate.ofPotion(Potions.WATER)),
+				PotionIngredient.of(Items.CARROT),
+				new ItemStackTemplate(contents.energizingElixir2())
+		).save(this.output, id("brewing/energizing_elixir_2"));
+
+		new BrewingRecipeBuilder(
+				PotionIngredient.of(contents.energizingElixir2()),
+				PotionIngredient.of(Items.GLOWSTONE_DUST),
+				new ItemStackTemplate(contents.energizingElixir3())
+		).save(this.output, id("brewing/energizing_elixir_3"));
+
+		new BrewingRecipeBuilder(
+				PotionIngredient.of(contents.energizingElixir2()),
+				PotionIngredient.of(Items.GOLDEN_CARROT),
+				new ItemStackTemplate(contents.enduringElixir2())
+		).save(this.output, id("brewing/enduring_elixir_2"));
+
+		new BrewingRecipeBuilder(
+				PotionIngredient.of(contents.enduringElixir2()),
+				PotionIngredient.of(Items.GLOWSTONE_DUST),
+				new ItemStackTemplate(contents.enduringElixir3())
+		).save(this.output, id("brewing/enduring_elixir_3_from_enduring_elixir_2"));
+
+		new BrewingRecipeBuilder(
+				PotionIngredient.of(contents.energizingElixir3()),
+				PotionIngredient.of(Items.GOLDEN_CARROT),
+				new ItemStackTemplate(contents.enduringElixir3())
+		).save(this.output, id("brewing/enduring_elixir_3_from_energizing_elixir_3"));
+	}
+
+	@Override protected void dyedItem(Item target, String group) {
+		CustomCraftingRecipeBuilder.customCrafting(
+						RecipeCategory.MISC,
+						(commonInfo, bookInfo) -> new DyeRecipe(commonInfo, bookInfo, Ingredient.of(target), this.tag(ItemTags.DYES), new ItemStackTemplate(target))
+				)
+				.unlockedBy(getHasName(target), this.has(target))
+				.group(group)
+				.save(this.output, ParagliderAPI.MODID + ":" + getItemName(target) + "_dyed");
 	}
 
 	private static ResourceKey<Recipe<?>> id(String id) {
 		return ResourceKey.create(Registries.RECIPE, ParagliderAPI.id(id));
-	}
-
-	public static class Runner extends RecipeProvider.Runner {
-		public Runner(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-			super(output, registries);
-		}
-
-		@Override protected RecipeProvider createRecipeProvider(
-				HolderLookup.Provider registries, RecipeOutput output
-		) {
-			return new RecipeGen(registries, output);
-		}
-
-		@Override public String getName() {
-			return "Paraglider recipes";
-		}
 	}
 }

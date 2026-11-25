@@ -30,16 +30,8 @@ import java.util.concurrent.CompletableFuture;
 
 import static net.minecraft.core.registries.Registries.*;
 
-public class DatapackEntryGen extends DatapackBuiltinEntriesProvider {
-	public DatapackEntryGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-		super(output, registries, new RegistrySetBuilder()
-						.add(STRUCTURE, StructureGen::register)
-						.add(STRUCTURE_SET, StructureSetGen::register)
-						.add(TEMPLATE_POOL, TemplatePoolGen::register),
-				Set.of(ParagliderAPI.MODID));
-	}
-
-	private static final class StructureGen {
+public class DatapackEntryGen {
+	public static final class StructureGen {
 		public static final ResourceKey<Structure> NETHER_HORNED_STATUE = ResourceKey.create(
 				STRUCTURE, ParagliderAPI.id("nether_horned_statue"));
 		public static final ResourceKey<Structure> TARREY_TOWN_GODDESS_STATUE = ResourceKey.create(
@@ -47,7 +39,7 @@ public class DatapackEntryGen extends DatapackBuiltinEntriesProvider {
 		public static final ResourceKey<Structure> UNDERGROUND_HORNED_STATUE = ResourceKey.create(
 				STRUCTURE, ParagliderAPI.id("underground_horned_statue"));
 
-		private static void register(BootstrapContext<Structure> context) {
+		public static void register(BootstrapContext<Structure> context) {
 			HolderGetter<Biome> biomes = context.lookup(BIOME);
 
 			context.register(NETHER_HORNED_STATUE, new NetherHornedStatue(
@@ -65,7 +57,7 @@ public class DatapackEntryGen extends DatapackBuiltinEntriesProvider {
 		}
 	}
 
-	private static final class StructureSetGen {
+	public static final class StructureSetGen {
 		public static final ResourceKey<StructureSet> NETHER_HORNED_STATUE = ResourceKey.create(
 				STRUCTURE_SET, ParagliderAPI.id("nether_horned_statue"));
 		public static final ResourceKey<StructureSet> TARREY_TOWN_GODDESS_STATUE = ResourceKey.create(
@@ -73,7 +65,7 @@ public class DatapackEntryGen extends DatapackBuiltinEntriesProvider {
 		public static final ResourceKey<StructureSet> UNDERGROUND_HORNED_STATUE = ResourceKey.create(
 				STRUCTURE_SET, ParagliderAPI.id("underground_horned_statue"));
 
-		private static void register(BootstrapContext<StructureSet> context) {
+		public static void register(BootstrapContext<StructureSet> context) {
 			HolderGetter<Structure> structures = context.lookup(STRUCTURE);
 
 			context.register(NETHER_HORNED_STATUE, new StructureSet(
@@ -93,11 +85,11 @@ public class DatapackEntryGen extends DatapackBuiltinEntriesProvider {
 		}
 	}
 
-	private static final class TemplatePoolGen {
+	public static final class TemplatePoolGen {
 		public static final ResourceKey<StructureTemplatePool> HORNED_STATUE = ResourceKey.create(
 				TEMPLATE_POOL, ParagliderAPI.id("horned_statue"));
 
-		private static void register(BootstrapContext<StructureTemplatePool> context) {
+		public static void register(BootstrapContext<StructureTemplatePool> context) {
 			context.register(HORNED_STATUE, new StructureTemplatePool(
 					context.lookup(TEMPLATE_POOL).getOrThrow(ResourceKey.create(TEMPLATE_POOL, Identifier.withDefaultNamespace("empty"))),
 					List.of(

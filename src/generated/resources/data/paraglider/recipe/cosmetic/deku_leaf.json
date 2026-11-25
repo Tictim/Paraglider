@@ -1,6 +1,5 @@
 {
   "type": "paraglider:cosmetic",
-  "category": "misc",
   "input": "#paraglider:paragliders",
   "reagents": [
     "minecraft:dirt"

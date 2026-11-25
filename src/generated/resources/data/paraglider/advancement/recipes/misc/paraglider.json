@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "paraglider:paraglider"
+        "recipes": "paraglider:paraglider"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

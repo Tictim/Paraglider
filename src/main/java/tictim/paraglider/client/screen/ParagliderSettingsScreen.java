@@ -1,5 +1,6 @@
 package tictim.paraglider.client.screen;
 
+import com.mojang.blaze3d.Blaze3D;
 import com.mojang.blaze3d.platform.InputConstants;
 import it.unimi.dsi.fastutil.booleans.BooleanConsumer;
 import net.minecraft.ChatFormatting;
@@ -8,7 +9,6 @@ import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Util;
 import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NullMarked;
 import tictim.paraglider.ParagliderClientMod;
@@ -103,7 +103,7 @@ public class ParagliderSettingsScreen extends Screen {
 				.bounds(this.width - 128 - 10, this.height - 20 - 10 - 20 - 10 - 20 - 10, 128, 20)
 				.build());
 		this.widgets.add(Button.builder(Component.translatable("paraglider.settings.open_folder"),
-						b -> Util.getPlatform().openUri(ParagliderClientSettingsIO.FILEPATH.getParent().toUri()))
+						b -> Blaze3D.openUri(ParagliderClientSettingsIO.FILEPATH.getParent().toUri()))
 				.bounds(this.width - 128 - 10, this.height - 20 - 10 - 20 - 10, 128, 20)
 				.tooltip(Tooltip.create(Component.translatable("paraglider.settings.open_folder.tooltip")))
 				.build());

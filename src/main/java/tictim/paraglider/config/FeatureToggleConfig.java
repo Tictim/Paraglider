@@ -2,7 +2,7 @@ package tictim.paraglider.config;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-public class CommonConfig implements FeatureCfg, DebugCfg {
+public class FeatureToggleConfig implements FeatureCfg, DebugCfg {
 	public final ModConfigSpec spec;
 
 	private final ModConfigSpec.BooleanValue enableSpiritOrbGens;
@@ -18,7 +18,7 @@ public class CommonConfig implements FeatureCfg, DebugCfg {
 
 	private final ModConfigSpec.BooleanValue verboseWindSourceLoading;
 
-	public CommonConfig() {
+	public FeatureToggleConfig() {
 		ModConfigSpec.Builder b = new ModConfigSpec.Builder();
 		b.comment("""
 						Easy to access switches to toggle side features on and off.

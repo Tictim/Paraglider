@@ -1,11 +1,7 @@
 package tictim.paraglider.client;
 
-import com.mojang.blaze3d.PrimitiveTopology;
-import com.mojang.blaze3d.pipeline.BlendFunction;
-import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.platform.PolygonMode;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.renderpearl.api.pipeline.*;
 import net.minecraft.client.renderer.BindGroupLayouts;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -22,7 +18,8 @@ public final class ParagliderRenderTypes {
 	private ParagliderRenderTypes() {}
 
 	public static final RenderPipeline.Snippet STAMINA_WHEEL_PIPELINE_SNIPPET = RenderPipeline.builder(GLOBALS_SNIPPET)
-			.withBindGroupLayout(BindGroupLayouts.MATRICES_PROJECTION)
+			.withBindGroupLayout(BindGroupLayouts.PROJECTION)
+			.withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
 			.withBindGroupLayout(BindGroupLayouts.SAMPLER0)
 			.withCull(false)
 			.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))

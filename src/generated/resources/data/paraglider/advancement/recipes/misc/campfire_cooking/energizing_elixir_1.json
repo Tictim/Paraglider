@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "paraglider:campfire_cooking/energizing_elixir_1"
+        "recipes": "paraglider:campfire_cooking/energizing_elixir_1"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

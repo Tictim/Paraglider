@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public class ServerConfig implements Cfg {
+public class MainConfig implements Cfg {
 	public final ModConfigSpec spec;
 
 	private final ModConfigSpec.BooleanValue updraft;
@@ -34,7 +34,7 @@ public class ServerConfig implements Cfg {
 
 	private final ModConfigSpec.EnumValue<TotwCompatConfigOption> paragliderInTowersOfTheWild;
 
-	public ServerConfig() {
+	public MainConfig() {
 		ModConfigSpec.Builder b = new ModConfigSpec.Builder();
 		updraft = b.comment("""
 						If true, wind sources will generate updrafts that interact with Paraglider.

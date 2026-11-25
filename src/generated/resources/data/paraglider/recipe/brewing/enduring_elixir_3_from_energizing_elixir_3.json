@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "paraglider:energizing_elixir_3"
+  },
+  "output": {
+    "id": "paraglider:enduring_elixir_3"
+  },
+  "reagent": {
+    "item": "minecraft:golden_carrot"
+  }
+}

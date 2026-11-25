@@ -3,6 +3,7 @@ package tictim.paraglider.client.screen;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
@@ -421,9 +422,15 @@ public class BargainScreen extends Screen implements DisableStaminaRender {
 					10, 9);
 		}
 
-		@Override public int getFGColor() {
+		@Override protected void extractDefaultLabel(ActiveTextCollector output) {
 			BargainCatalog catalog = catalog();
-			return catalog != null && catalog.canBargain() ? 0xffffff : 0xa0a0a0;
+			boolean canBargain = catalog != null && catalog.canBargain();
+			if (canBargain) this.labelTextColor = null;
+			else if (this.labelTextColor == null || this.labelTextColor != 0xa0a0a0) {
+				this.labelTextColor = 0xa0a0a0;
+			}
+
+			super.extractDefaultLabel(output);
 		}
 
 		private @Nullable ItemStack fallbackIcon;

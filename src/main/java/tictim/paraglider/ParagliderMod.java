@@ -1,9 +1,6 @@
 package tictim.paraglider;
 
 import net.minecraft.world.entity.EntityTypes;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -12,11 +9,10 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.TagsUpdatedEvent;
-import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
-import net.neoforged.neoforge.registries.DataPackRegistryEvent;
+import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
 import net.neoforged.neoforge.registries.RegistryBuilder;
 import org.apache.logging.log4j.LogManager;
@@ -32,7 +28,6 @@ import tictim.paraglider.config.*;
 import tictim.paraglider.contents.BargainTypeRegistry;
 import tictim.paraglider.contents.Contents;
 import tictim.paraglider.contents.ParagliderVillageStructures;
-import tictim.paraglider.contents.recipe.WaterBottleIngredientType;
 import tictim.paraglider.impl.DefaultParagliderItemCapability;
 import tictim.paraglider.impl.movement.PlayerStateConnectionMap;
 import tictim.paraglider.impl.movement.PlayerStateMap;
@@ -51,6 +46,11 @@ import tictim.paraglider.wind.WindSourceRegistry;
 public class ParagliderMod {
 	public static final Logger LOGGER = LogManager.getLogger("Paraglider");
 
+	private static final String CONFIG_FILENAME_FEATURE_TOGGLES = "paraglider-feature-toggles.toml";
+	private static final String CONFIG_FILENAME_MAIN = "paraglider.toml";
+	private static final String CONFIG_FILENAME_PLAYER_STATES = "paraglider-player-states.toml";
+
+
 	private static @Nullable ParagliderMod instance;
 
 	public static ParagliderMod instance() {
@@ -63,9 +63,9 @@ public class ParagliderMod {
 		instance = this;
 	}
 
-	private final CommonConfig commonCfg = new CommonConfig();
+	private final FeatureToggleConfig featureToggleCfg = new FeatureToggleConfig();
 	private final Contents contents;
-	private final ServerConfig config = new ServerConfig();
+	private final MainConfig mainConfig = new MainConfig();
 
 	private final ParagliderNetworkImpl network;
 	private final NeoForgeParagliderPluginLoader pluginLoader = new NeoForgeParagliderPluginLoader();
@@ -98,17 +98,17 @@ public class ParagliderMod {
 
 		ParagliderAPI.setDefaultParagliderItemCapability(new DefaultParagliderItemCapability());
 
-		modContainer.registerConfig(ModConfig.Type.COMMON, this.commonCfg.spec);
-		modContainer.registerConfig(ModConfig.Type.SERVER, this.config.spec);
-		modContainer.registerConfig(ModConfig.Type.COMMON, this.stateMapConfig.spec, PlayerStateMapConfig.FILENAME);
+		modContainer.registerConfig(ModConfig.Type.LOCAL, this.featureToggleCfg.spec, CONFIG_FILENAME_FEATURE_TOGGLES);
+		modContainer.registerConfig(ModConfig.Type.SYNCED, this.mainConfig.spec, CONFIG_FILENAME_MAIN);
+		modContainer.registerConfig(ModConfig.Type.LOCAL, this.stateMapConfig.spec, CONFIG_FILENAME_PLAYER_STATES);
 
 		eventBus.addListener((NewRegistryEvent event) -> {
 			event.create(new RegistryBuilder<>(BargainPreview.TYPE_REGISTRY_KEY).sync(true));
 		});
 
-		eventBus.addListener((DataPackRegistryEvent.NewRegistry event) -> {
-			event.dataPackRegistry(BargainTypeRegistry.REGISTRY_KEY, BargainType.CODEC);
-			event.dataPackRegistry(WindSourceRegistry.REGISTRY_KEY, WindSource.CODEC, WindSource.CODEC);
+		eventBus.addListener((NewDatapackRegistryEvent event) -> {
+			event.worldRegistry(BargainTypeRegistry.REGISTRY_KEY, BargainType.CODEC);
+			event.reloadableRegistry(WindSourceRegistry.REGISTRY_KEY, WindSource.CODEC);
 		});
 
 		eventBus.addListener((EntityAttributeModificationEvent event) -> {
@@ -145,36 +145,19 @@ public class ParagliderMod {
 					new BargainRecipeChecker(event.getServerResources().getRecipeManager()));
 		});
 
-		NeoForge.EVENT_BUS.addListener((RegisterBrewingRecipesEvent event) -> {
-			event.getBuilder().addRecipe(new Ingredient(WaterBottleIngredientType.INSTANCE),
-					Ingredient.of(Items.CARROT), new ItemStack(this.contents.energizingElixir2()));
-
-			event.getBuilder().addRecipe(Ingredient.of(this.contents.energizingElixir2()),
-					Ingredient.of(Items.GLOWSTONE_DUST), new ItemStack(this.contents.energizingElixir3()));
-
-			event.getBuilder().addRecipe(Ingredient.of(this.contents.energizingElixir2()),
-					Ingredient.of(Items.GOLDEN_CARROT), new ItemStack(this.contents.enduringElixir2()));
-
-			event.getBuilder().addRecipe(Ingredient.of(this.contents.enduringElixir2()),
-					Ingredient.of(Items.GLOWSTONE_DUST), new ItemStack(this.contents.enduringElixir3()));
-
-			event.getBuilder().addRecipe(Ingredient.of(this.contents.energizingElixir3()),
-					Ingredient.of(Items.GOLDEN_CARROT), new ItemStack(this.contents.enduringElixir3()));
-		});
-
 		this.network = new ParagliderNetworkImpl(eventBus);
 	}
 
-	public Cfg getConfig() {
-		return this.config;
+	public Cfg getMainConfig() {
+		return this.mainConfig;
 	}
 
 	public DebugCfg getDebugConfig() {
-		return this.commonCfg;
+		return this.featureToggleCfg;
 	}
 
 	public FeatureCfg getFeatureConfig() {
-		return this.commonCfg;
+		return this.featureToggleCfg;
 	}
 
 	public Contents getContents() {
@@ -189,7 +172,7 @@ public class ParagliderMod {
 		return this.pluginLoader;
 	}
 
-	public PlayerStateMap getPlayerStateMap() {
+	public PlayerStateMap getSyncedPlayerStateMap() {
 		if (this.client != null) {
 			PlayerStateMap m = this.client.getSyncedStateMap();
 			if (m != null) return m;

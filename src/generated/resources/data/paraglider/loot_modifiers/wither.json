@@ -1,19 +1,22 @@
 {
   "type": "paraglider:vessel",
-  "conditions": [
-    {
-      "condition": "minecraft:entity_properties",
-      "entity": "this",
-      "predicate": {
-        "type": "minecraft:wither"
+  "condition": {
+    "type": "minecraft:all_of",
+    "terms": [
+      {
+        "type": "minecraft:entity_properties",
+        "entity": "this",
+        "predicate": {
+          "minecraft:entity_type": "minecraft:wither"
+        }
+      },
+      {
+        "type": "minecraft:killed_by_player"
+      },
+      {
+        "type": "paraglider:config_wither_drops_vessel"
       }
-    },
-    {
-      "condition": "minecraft:killed_by_player"
-    },
-    {
-      "condition": "paraglider:config_wither_drops_vessel"
-    }
-  ],
+    ]
+  },
   "count": 1
 }

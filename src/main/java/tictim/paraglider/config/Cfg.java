@@ -10,7 +10,7 @@ import tictim.paraglider.ParagliderMod;
 @NullMarked
 public interface Cfg {
 	static Cfg get() {
-		return ParagliderMod.instance().getConfig();
+		return ParagliderMod.instance().getMainConfig();
 	}
 
 	/**

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "paraglider:cosmetic/deku_leaf"
+        "recipes": "paraglider:cosmetic/deku_leaf"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

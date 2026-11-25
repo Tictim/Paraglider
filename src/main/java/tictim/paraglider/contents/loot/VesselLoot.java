@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import net.minecraft.core.Holder;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -13,6 +14,8 @@ import net.neoforged.neoforge.common.loot.LootModifier;
 import org.jspecify.annotations.NullMarked;
 import tictim.paraglider.ParagliderUtils;
 
+import java.util.Optional;
+
 @NullMarked
 public class VesselLoot extends LootModifier {
 	public static final MapCodec<VesselLoot> CODEC = RecordCodecBuilder.mapCodec(b -> codecStart(b)
@@ -21,8 +24,8 @@ public class VesselLoot extends LootModifier {
 
 	private final int count;
 
-	public VesselLoot(LootItemCondition[] conditions, int priority, int count) {
-		super(conditions, priority);
+	public VesselLoot(Optional<Holder<LootItemCondition>> condition, int priority, int count) {
+		super(condition, priority);
 		this.count = count;
 	}
 

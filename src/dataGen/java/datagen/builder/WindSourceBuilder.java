@@ -2,7 +2,9 @@ package datagen.builder;
 
 import com.mojang.datafixers.util.Either;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.Property;
@@ -10,6 +12,7 @@ import net.neoforged.neoforge.common.data.JsonCodecProvider;
 import org.jetbrains.annotations.Nullable;
 import tictim.paraglider.ParagliderMod;
 import tictim.paraglider.wind.WindSource;
+import tictim.paraglider.wind.WindSourceRegistry;
 
 import java.util.*;
 import java.util.function.Consumer;
@@ -53,7 +56,7 @@ public class WindSourceBuilder {
 		return new WindSource(this.conditions, this.height);
 	}
 
-	public void save(JsonCodecProvider<WindSource> provider, Identifier id) {
+	public void save(BootstrapContext<WindSource> bootstrapContext, Identifier id) {
 		boolean[] error = {false};
 		WindSource windSource = build();
 
@@ -68,7 +71,7 @@ public class WindSourceBuilder {
 			throw new IllegalStateException("Wind source validation failed for entry " + id + ", see log for details");
 		}
 
-		provider.unconditional(id, windSource);
+		bootstrapContext.register(ResourceKey.create(WindSourceRegistry.REGISTRY_KEY, id), windSource);
 	}
 
 	public static class PropertyBuilder {

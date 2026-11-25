@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "paraglider:energizing_mixture"
+        "recipes": "paraglider:energizing_mixture"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

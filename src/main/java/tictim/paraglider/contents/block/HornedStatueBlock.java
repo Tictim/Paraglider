@@ -1,12 +1,10 @@
 package tictim.paraglider.contents.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -20,8 +18,6 @@ import tictim.paraglider.contents.ParagliderAdvancements;
 
 @NullMarked
 public class HornedStatueBlock extends BaseStatueBlock {
-	public static final MapCodec<HornedStatueBlock> CODEC = simpleCodec(HornedStatueBlock::new);
-
 	private static final VoxelShape SHAPE_NORTH = Shapes.or(box(3, 0, 3, 13, 14, 12),
 			box(5, 0, 2, 11, 12, 3),
 			box(3, 0, 12, 13, 13, 13)).optimize();
@@ -37,10 +33,6 @@ public class HornedStatueBlock extends BaseStatueBlock {
 
 	public HornedStatueBlock(Properties properties) {
 		super(properties);
-	}
-
-	@Override protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-		return CODEC;
 	}
 
 	@Override public VoxelShape getShape(BlockState state,

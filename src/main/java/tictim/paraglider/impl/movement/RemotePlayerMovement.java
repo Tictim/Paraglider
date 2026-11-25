@@ -31,7 +31,7 @@ public class RemotePlayerMovement extends PlayerMovement implements SyncMovement
 	@Override public void update() {}
 
 	@Override public void syncMovement(Identifier stateId, int recoveryDelay, double efficiency) {
-		PlayerStateMap stateMap = ParagliderMod.instance().getPlayerStateMap();
+		PlayerStateMap stateMap = ParagliderMod.instance().getSyncedPlayerStateMap();
 		PlayerState state = stateMap.getState(stateId);
 		setState(state == null ? stateMap.getIdleState() : state);
 		setRecoveryDelay(recoveryDelay);

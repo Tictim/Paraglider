@@ -6,6 +6,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -71,8 +72,8 @@ public class ParagliderItem extends Item {
 		return Cfg.get().paragliderDurability();
 	}
 
-	@Override public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @Nullable T entity, Consumer<Item> onBroken) {
-		return Cfg.get().paragliderDurability() > 0 ? amount : 0;
+	@Override public boolean isDamageable(ItemStack stack) {
+		return Cfg.get().paragliderDurability() > 0;
 	}
 
 	@Override public boolean canGrindstoneRepair(ItemStack stack) {

@@ -22,8 +22,6 @@ import static tictim.paraglider.api.ParagliderAPI.MODID;
 
 @NullMarked
 public class PlayerStateMapConfig {
-	public static final String FILENAME = "paraglider-player-states.toml";
-
 	public final ModConfigSpec spec;
 
 	private final PlayerStateMap originalStateMap;

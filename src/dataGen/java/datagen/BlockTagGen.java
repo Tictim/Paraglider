@@ -23,19 +23,19 @@ public class BlockTagGen extends BlockTagsProvider {
 	@Override protected void addTags(HolderLookup.Provider provider) {
 		Contents contents = Contents.get();
 		tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
-				contents.goddessStatue.getKey(),
-				contents.kakarikoGoddessStatue.getKey(),
-				contents.goronGoddessStatue.getKey(),
-				contents.ritoGoddessStatue.getKey(),
-				contents.hornedStatue.getKey());
+				contents.goddessStatue.key(),
+				contents.kakarikoGoddessStatue.key(),
+				contents.goronGoddessStatue.key(),
+				contents.ritoGoddessStatue.key(),
+				contents.hornedStatue.key());
 
 		tag(ParagliderTags.Blocks.STATUES_GODDESS).add(
-				contents.goddessStatue.getKey(),
-				contents.kakarikoGoddessStatue.getKey(),
-				contents.goronGoddessStatue.getKey(),
-				contents.ritoGoddessStatue.getKey());
+				contents.goddessStatue.key(),
+				contents.kakarikoGoddessStatue.key(),
+				contents.goronGoddessStatue.key(),
+				contents.ritoGoddessStatue.key());
 		tag(ParagliderTags.Blocks.STATUES)
-				.add(contents.hornedStatue.getKey())
+				.add(contents.hornedStatue.key())
 				.addTag(ParagliderTags.Blocks.STATUES_GODDESS);
 
 		tag(ParagliderTags.Blocks.WIND_CAN_PASS_THROUGH).addAll(

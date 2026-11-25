@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "paraglider:cosmetic/goron_goddess_statue"
+        "recipes": "paraglider:cosmetic/goron_goddess_statue"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

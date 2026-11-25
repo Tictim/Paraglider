@@ -45,7 +45,7 @@ public abstract class PlayerMovement implements Movement {
 	@Override public final PlayerState state() {
 		if (this.state != null) return this.state;
 		PlayerStateMap stateMap = isRemote() ?
-				ParagliderMod.instance().getPlayerStateMap() :
+				ParagliderMod.instance().getSyncedPlayerStateMap() :
 				ParagliderMod.instance().getLocalPlayerStateMap();
 		return stateMap.getIdleState();
 	}

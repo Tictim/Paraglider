@@ -311,10 +311,8 @@ public final class ParagliderUtils {
 	});
 
 	// based on FlowingFluid#canPassThroughWall
-	@SuppressWarnings("deprecation")
 	public static boolean windCanPassThrough(Level level, BlockPos pos, BlockState state) {
 		if (state.is(ParagliderTags.Blocks.WIND_CAN_PASS_THROUGH)) return true;
-		if (!state.blocksMotion()) return true; // deprecated, but seems like it's still being used around
 		VoxelShape shape = state.getCollisionShape(level, pos);
 		if (shape == Shapes.block()) return false;
 		if (shape == Shapes.empty()) return true;

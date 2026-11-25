@@ -24,7 +24,7 @@ import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NullMarked;
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDLKeycode;
 import tictim.paraglider.api.ParagliderAPI;
 import tictim.paraglider.client.ParagliderGuiLayers;
 import tictim.paraglider.client.ParaglidingArmPose;
@@ -77,8 +77,9 @@ public class ParagliderClientMod implements ParagliderMod.IClient {
 					"key.paraglider.paragliderSettings",
 					KeyConflictContext.IN_GAME,
 					KeyModifier.CONTROL,
-					InputConstants.Type.KEYSYM,
-					GLFW.GLFW_KEY_P, KeyMapping.Category.MISC));
+					InputConstants.Type.KEYBOARD,
+					SDLKeycode.SDLK_P,
+					KeyMapping.Category.MISC));
 		});
 
 		eventBus.addListener((RegisterGuiLayersEvent event) -> {

@@ -10,7 +10,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.dimension.end.EnderDragonFight;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.feature.EndPodiumFeature;
+import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -29,6 +29,9 @@ public abstract class MixinEnderDragonFight {
 	@Shadow @Final
 	private ServerLevel level;
 
+	@Shadow @Final
+	private @Nullable BlockPos exitPortalLocation;
+
 	@Inject(
 			method = "setDragonKilled(Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;)V",
 			at = {
@@ -41,9 +44,11 @@ public abstract class MixinEnderDragonFight {
 		Item item = ParagliderUtils.getAppropriateVessel();
 		if (item == null) return;
 
-		boolean onPodium = Cfg.get().enderDragonVesselSpawnsOnPodium();
+		BlockPos exitPortalLocation = this.exitPortalLocation;
+
+		boolean onPodium = Cfg.get().enderDragonVesselSpawnsOnPodium() && exitPortalLocation != null;
 		BlockPos endPodium = onPodium ?
-				this.level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, EndPodiumFeature.getLocation(BlockPos.ZERO)) :
+				this.level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, exitPortalLocation) :
 				BlockPos.ZERO;
 
 		for (ServerPlayer player : this.dragonEvent.getPlayers()) {
@@ -54,7 +59,7 @@ public abstract class MixinEnderDragonFight {
 					new ItemStack(item));
 
 			itemEntity.setTarget(player.getUUID());
-			itemEntity.setInvulnerable(true);
+			itemEntity.setPermanentlyInvulnerable(true);
 			itemEntity.setExtendedLifetime();
 			itemEntity.setNoGravity(true);
 			itemEntity.setDeltaMovement(0, 0, 0);

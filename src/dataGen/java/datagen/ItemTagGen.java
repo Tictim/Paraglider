@@ -28,7 +28,7 @@ public class ItemTagGen extends BlockTagCopyingItemTagProvider {
 
 		Contents contents = Contents.get();
 
-		tag(ItemTags.CAULDRON_CAN_REMOVE_DYE).add(contents.paraglider.getKey(), contents.dekuLeaf.getKey());
-		tag(ParagliderTags.PARAGLIDERS).add(contents.paraglider.getKey(), contents.dekuLeaf.getKey());
+		tag(ItemTags.CAULDRON_CAN_REMOVE_DYE).add(contents.paraglider.key(), contents.dekuLeaf.key());
+		tag(ParagliderTags.PARAGLIDERS).add(contents.paraglider.key(), contents.dekuLeaf.key());
 	}
 }

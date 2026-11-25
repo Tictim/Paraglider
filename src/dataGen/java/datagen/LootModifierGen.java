@@ -1,15 +1,18 @@
 package datagen;
 
 import net.minecraft.advancements.predicates.entity.EntityPredicate;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
-import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.LootContext.EntityTarget;
 import net.minecraft.world.level.storage.loot.predicates.*;
+import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.common.data.GlobalLootModifierProvider;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootTableIdCondition;
@@ -17,6 +20,7 @@ import org.jspecify.annotations.NullMarked;
 import tictim.paraglider.api.ParagliderAPI;
 import tictim.paraglider.contents.loot.*;
 
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
 @NullMarked
@@ -29,62 +33,52 @@ public class LootModifierGen extends GlobalLootModifierProvider {
 		var entities = registries.lookupOrThrow(Registries.ENTITY_TYPE);
 
 		add("totw_reworked/chest", new ParagliderLoot(
-				new LootItemCondition[]{
-						LootTableIdCondition.builder(Identifier.fromNamespaceAndPath("totw_reworked", "tower_chest")).build(),
-				},
+				lootCondition(LootTableIdCondition.builder(totwReworkedId("tower_chest"))),
 				IGlobalLootModifier.DEFAULT_PRIORITY,
 				false
 		));
 		add("totw_reworked/ocean_chest", new ParagliderLoot(
-				new LootItemCondition[]{
-						LootTableIdCondition.builder(Identifier.fromNamespaceAndPath("totw_reworked", "ocean_tower_chest")).build(),
-				},
+				lootCondition(LootTableIdCondition.builder(totwReworkedId("ocean_tower_chest"))),
 				IGlobalLootModifier.DEFAULT_PRIORITY,
 				true
 		));
 
 		add("wither", new VesselLoot(
-				new LootItemCondition[]{
-						LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS,
-								EntityPredicate.Builder.entity().of(entities, EntityTypes.WITHER)).build(),
-						LootItemKilledByPlayerCondition.killedByPlayer().build(),
-						ParagliderLootConditions.WITHER_DROPS_VESSEL
-				},
+				lootCondition(
+						LootItemEntityPropertyCondition.hasProperties(EntityTarget.THIS,
+								EntityPredicate.Builder.entity().of(entities, EntityTypes.WITHER)),
+						LootItemKilledByPlayerCondition.killedByPlayer(),
+						ParagliderLootConditions.WITHER_DROPS_VESSEL.builder()
+				),
 				IGlobalLootModifier.DEFAULT_PRIORITY,
 				1
 		));
 
 		add("elder_guardian", new SpiritOrbLoot(
-				new LootItemCondition[]{
-						LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS,
-								EntityPredicate.Builder.entity().of(entities, EntityTypes.ELDER_GUARDIAN)).build(),
-						LootItemKilledByPlayerCondition.killedByPlayer().build(),
-						ParagliderLootConditions.ELDER_GUARDIAN_DROPS_SPIRIT_ORB
-				},
+				lootCondition(
+						LootItemEntityPropertyCondition.hasProperties(EntityTarget.THIS,
+								EntityPredicate.Builder.entity().of(entities, EntityTypes.ELDER_GUARDIAN)),
+						LootItemKilledByPlayerCondition.killedByPlayer(),
+						ParagliderLootConditions.ELDER_GUARDIAN_DROPS_SPIRIT_ORB.builder()
+				),
 				IGlobalLootModifier.DEFAULT_PRIORITY,
 				1
 		));
 
 		addSpiritOrbItemModifier("spawner", new ConfigurableSpiritOrbLoot(
-				new LootItemCondition[]{
-						LootItemBlockStatePropertyCondition.hasBlockStateProperties(Blocks.SPAWNER).build()
-				},
+				lootCondition(MatchBlock.blockMatches(BuiltInRegistries.BLOCK, Blocks.SPAWNER)),
 				IGlobalLootModifier.DEFAULT_PRIORITY,
 				ConfigurableSpiritOrbLoot.Type.SPAWNER
 		));
 
 		addSpiritOrbItemModifier("trial_reward", new ConfigurableSpiritOrbLoot(
-				new LootItemCondition[]{
-						LootTableIdCondition.builder(BuiltInLootTables.TRIAL_CHAMBERS_REWARD.identifier()).build()
-				},
+				lootCondition(LootTableIdCondition.builder(BuiltInLootTables.TRIAL_CHAMBERS_REWARD.identifier())),
 				IGlobalLootModifier.DEFAULT_PRIORITY,
 				ConfigurableSpiritOrbLoot.Type.TRIAL
 		));
 
 		addSpiritOrbItemModifier("ominous_trial_reward", new ConfigurableSpiritOrbLoot(
-				new LootItemCondition[]{
-						LootTableIdCondition.builder(BuiltInLootTables.TRIAL_CHAMBERS_REWARD_OMINOUS.identifier()).build()
-				},
+				lootCondition(LootTableIdCondition.builder(BuiltInLootTables.TRIAL_CHAMBERS_REWARD_OMINOUS.identifier())),
 				IGlobalLootModifier.DEFAULT_PRIORITY,
 				ConfigurableSpiritOrbLoot.Type.OMINOUS_TRIAL
 		));
@@ -106,29 +100,42 @@ public class LootModifierGen extends GlobalLootModifierProvider {
 		addChestSpiritOrbItemModifier("ancient_city");
 	}
 
-	private void addChestSpiritOrbItemModifier(String chestLootTableName, float chance) {
+	private void addChestSpiritOrbItemModifier(String chestLootTableName, float chance, ICondition... conditions) {
 		addSpiritOrbItemModifier(chestLootTableName, new SpiritOrbLoot(
-				new LootItemCondition[]{
-						ParagliderLootConditions.SPIRIT_ORB_LOOTS,
-						LootTableIdCondition.builder(Identifier.withDefaultNamespace("chests/" + chestLootTableName)).build(),
-						LootItemRandomChanceCondition.randomChance(chance).build()
-				},
+				lootCondition(
+						ParagliderLootConditions.SPIRIT_ORB_LOOTS.builder(),
+						LootTableIdCondition.builder(Identifier.withDefaultNamespace("chests/" + chestLootTableName)),
+						LootItemRandomChanceCondition.randomChance(chance)
+				),
 				IGlobalLootModifier.DEFAULT_PRIORITY,
 				1
-		));
-	}
-	private void addChestSpiritOrbItemModifier(String chestLootTableName) {
-		addSpiritOrbItemModifier(chestLootTableName, new SpiritOrbLoot(
-				new LootItemCondition[]{
-						ParagliderLootConditions.SPIRIT_ORB_LOOTS,
-						LootTableIdCondition.builder(Identifier.withDefaultNamespace("chests/" + chestLootTableName)).build()
-				},
-				IGlobalLootModifier.DEFAULT_PRIORITY,
-				1
-		));
+		), conditions);
 	}
 
-	private void addSpiritOrbItemModifier(String modifier, IGlobalLootModifier instance) {
-		add("spirit_orbs/" + modifier, instance);
+	private void addChestSpiritOrbItemModifier(String chestLootTableName, ICondition... conditions) {
+		addSpiritOrbItemModifier(chestLootTableName, new SpiritOrbLoot(
+				lootCondition(
+						ParagliderLootConditions.SPIRIT_ORB_LOOTS.builder(),
+						LootTableIdCondition.builder(Identifier.withDefaultNamespace("chests/" + chestLootTableName))
+				),
+				IGlobalLootModifier.DEFAULT_PRIORITY,
+				1
+		), conditions);
+	}
+
+	private void addSpiritOrbItemModifier(String modifier, IGlobalLootModifier instance, ICondition... conditions) {
+		add("spirit_orbs/" + modifier, instance, conditions);
+	}
+
+	private static Identifier totwReworkedId(String path) {
+		return Identifier.fromNamespaceAndPath("totw_reworked", path);
+	}
+
+	private static Optional<Holder<LootItemCondition>> lootCondition(LootItemCondition.Builder... terms) {
+		return switch (terms.length) {
+			case 0 -> Optional.empty();
+			case 1 -> Optional.of(Holder.direct(terms[0].build()));
+			default -> Optional.of(Holder.direct(AllOfCondition.allOf(terms).build()));
+		};
 	}
 }

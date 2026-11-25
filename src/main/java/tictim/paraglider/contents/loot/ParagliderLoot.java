@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import net.minecraft.core.Holder;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
@@ -18,6 +19,7 @@ import tictim.paraglider.config.Cfg.TotwCompatConfigOption;
 import tictim.paraglider.contents.Contents;
 
 import java.util.List;
+import java.util.Optional;
 
 import static tictim.paraglider.config.Cfg.TotwCompatConfigOption.*;
 
@@ -29,8 +31,8 @@ public class ParagliderLoot extends LootModifier {
 
 	public final boolean dekuLeaf;
 
-	public ParagliderLoot(LootItemCondition[] conditions, int priority, boolean dekuLeaf) {
-		super(conditions, priority);
+	public ParagliderLoot(Optional<Holder<LootItemCondition>> condition, int priority, boolean dekuLeaf) {
+		super(condition, priority);
 		this.dekuLeaf = dekuLeaf;
 	}
 

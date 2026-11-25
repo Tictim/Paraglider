@@ -8,7 +8,7 @@ import org.jspecify.annotations.NullMarked;
 import tictim.paraglider.config.Cfg;
 
 @NullMarked
-public enum ParagliderLootConditions implements LootItemCondition {
+public enum ParagliderLootConditions implements LootItemCondition{
 	WITHER_DROPS_VESSEL("config_wither_drops_vessel"),
 	ELDER_GUARDIAN_DROPS_SPIRIT_ORB("config_elder_guardian_drops_spirit_orb"),
 	SPIRIT_ORB_LOOTS("config_spirit_orb_loots");
@@ -30,6 +30,10 @@ public enum ParagliderLootConditions implements LootItemCondition {
 			case ELDER_GUARDIAN_DROPS_SPIRIT_ORB -> Cfg.get().elderGuardianDropsSpiritOrb();
 			case SPIRIT_ORB_LOOTS -> Cfg.get().spiritOrbLoots();
 		};
+	}
+
+	public LootItemCondition.Builder builder() {
+		return () -> this;
 	}
 
 	public static void register(DeferredRegister<MapCodec<? extends LootItemCondition>> register) {

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:paraglider_dyed"
+        "recipes": "paraglider:paraglider_dyed"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "minecraft:paraglider_dyed"
+      "paraglider:paraglider_dyed"
     ]
   }
 }

@@ -18,29 +18,8 @@ public class BiomeTagGen extends BiomeTagsProvider {
 	}
 
 	@Override protected void addTags(HolderLookup.Provider provider) {
-		// Identical to mineshaft
 		tag(ParagliderTags.Biomes.HAS_STRUCTURE_UNDERGROUND_HORNED_STATUE)
-				.addTag(BiomeTags.IS_OCEAN)
-				.addTag(BiomeTags.IS_RIVER)
-				.addTag(BiomeTags.IS_BEACH)
-				.addTag(BiomeTags.IS_MOUNTAIN)
-				.addTag(BiomeTags.IS_HILL)
-				.addTag(BiomeTags.IS_TAIGA)
-				.addTag(BiomeTags.IS_JUNGLE)
-				.addTag(BiomeTags.IS_FOREST)
-				.add(Biomes.STONY_SHORE)
-				.add(Biomes.MUSHROOM_FIELDS)
-				.add(Biomes.ICE_SPIKES)
-				.add(Biomes.WINDSWEPT_SAVANNA)
-				.add(Biomes.DESERT)
-				.add(Biomes.SAVANNA)
-				.add(Biomes.SNOWY_PLAINS)
-				.add(Biomes.PLAINS)
-				.add(Biomes.SUNFLOWER_PLAINS)
-				.add(Biomes.SWAMP)
-				.add(Biomes.SAVANNA_PLATEAU)
-				.add(Biomes.DRIPSTONE_CAVES)
-				.add(Biomes.LUSH_CAVES);
+				.addTag(BiomeTags.HAS_MINESHAFT);
 
 		tag(ParagliderTags.Biomes.HAS_STRUCTURE_NETHER_HORNED_STATUE)
 				.add(Biomes.NETHER_WASTES)

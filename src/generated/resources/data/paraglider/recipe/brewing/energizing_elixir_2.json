@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "minecraft:potion",
+    "potion_contents": {
+      "potions": "minecraft:water"
+    }
+  },
+  "output": {
+    "id": "paraglider:energizing_elixir_2"
+  },
+  "reagent": {
+    "item": "minecraft:carrot"
+  }
+}
