@@ -42,6 +42,6 @@ public class BlockTagGen extends BlockTagsProvider {
 				BlockItemIds.COPPER_GRATE.asList().stream()
 						.map(id -> id.block())
 						.toList()
-		);
+		).add(BlockItemIds.SCAFFOLDING.block());
 	}
 }
