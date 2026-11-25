@@ -71,7 +71,7 @@ public final class ParagliderUtils {
 	 *
 	 * @param player   Who will receive the item
 	 * @param template Template for the item to be given
-	 * @see net.minecraft.world.entity.player.Inventory#placeItemBackInInventory(ItemStack, boolean)
+	 * @see net.minecraft.world.entity.player.Inventory#placeItemBackInInventory(ItemStack, boolean, net.minecraft.util.Prediction)
 	 */
 	public static void giveItem(Player player, ItemStackTemplate template) {
 		giveItem(player, template.item().value(), template.count(), template.components());
