@@ -36,7 +36,6 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.NeoForgeMod;
@@ -250,15 +249,17 @@ public final class ParagliderUtils {
 	}
 
 	public static boolean canBreatheUnderwater(Player player) {
-		// TODO check before release
-		FluidState fluidState = player.level().getFluidState(BlockPos.containing(player.getEyePosition()));
+		var canBreathe = player.getFluidInteraction().isInFluidMatching(player,
+				(p, f, _) -> f.getIsWaterLike() && !p.canDrownInFluidType(f));
+		if (canBreathe) return true;
 
-		if (!player.canDrownInFluidType(fluidState.getFluidType())) return true;
 		if (player.onGround() && player.level()
 				.getBlockState(new BlockPos((int)player.getX(), (int)player.getEyeY(), (int)player.getZ()))
 				.is(Blocks.BUBBLE_COLUMN)) return true;
 
 		var enchantments = player.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+
+		if (player.shouldTakeDrowningDamage()) return false;
 
 		ItemStack head = player.getItemBySlot(EquipmentSlot.HEAD);
 		if (!head.isEmpty()) {
@@ -266,8 +267,7 @@ public final class ParagliderUtils {
 			else if (head.getEnchantmentLevel(enchantments.getOrThrow(Enchantments.RESPIRATION)) > 0) return true;
 		}
 
-		ItemStack feet = player.getItemBySlot(EquipmentSlot.FEET);
-		return !feet.isEmpty() && feet.getEnchantmentLevel(enchantments.getOrThrow(Enchantments.DEPTH_STRIDER)) > 0;
+		return false;
 	}
 
 	public static ParagliderItemCapability getCaps(ItemStack stack) {
