@@ -45,7 +45,8 @@ public class BlockTagGen extends BlockTagsProvider {
 				Blocks.WAXED_COPPER_GRATE,
 				Blocks.WAXED_EXPOSED_COPPER_GRATE,
 				Blocks.WAXED_WEATHERED_COPPER_GRATE,
-				Blocks.WAXED_OXIDIZED_COPPER_GRATE
+				Blocks.WAXED_OXIDIZED_COPPER_GRATE,
+				Blocks.SCAFFOLDING
 		);
 	}
 }
