@@ -305,7 +305,9 @@ public final class ParagliderUtils {
 	}
 
 	private static final ThreadLocal<Object2ByteLinkedOpenHashMap<BlockState>> blockStatePassThroughCache = ThreadLocal.withInitial(() -> {
-		var m = new Object2ByteLinkedOpenHashMap<BlockState>();
+		var m = new Object2ByteLinkedOpenHashMap<BlockState>(200) {
+			@Override protected void rehash(int newN) {}
+		};
 		m.defaultReturnValue((byte)127);
 		return m;
 	});
