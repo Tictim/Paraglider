@@ -2,12 +2,9 @@ package datagen;
 
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.RegistrySetBuilder;
-import net.minecraft.data.PackOutput;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.heightproviders.UniformHeight;
@@ -17,7 +14,6 @@ import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStruct
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
-import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import tictim.paraglider.api.ParagliderAPI;
 import tictim.paraglider.contents.ParagliderTags;
 import tictim.paraglider.contents.worldgen.NetherHornedStatue;
@@ -25,8 +21,6 @@ import tictim.paraglider.contents.worldgen.TarreyTownGoddessStatue;
 import tictim.paraglider.contents.worldgen.UndergroundHornedStatue;
 
 import java.util.List;
-import java.util.Set;
-import java.util.concurrent.CompletableFuture;
 
 import static net.minecraft.core.registries.Registries.*;
 

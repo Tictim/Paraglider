@@ -8,7 +8,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.Property;
-import net.neoforged.neoforge.common.data.JsonCodecProvider;
 import org.jetbrains.annotations.Nullable;
 import tictim.paraglider.ParagliderMod;
 import tictim.paraglider.wind.WindSource;
