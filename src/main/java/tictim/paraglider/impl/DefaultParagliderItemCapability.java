@@ -29,6 +29,7 @@ public class DefaultParagliderItemCapability implements ParagliderItemCapability
 	}
 
 	@Override public void damageParaglider(Player player, ItemStack stack) {
+		if (stack.getMaxDamage() == 0) return;
 		int prevCount = stack.getCount();
 		stack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
 		if (stack.getCount() < prevCount) {
