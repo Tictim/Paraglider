@@ -9,21 +9,17 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FontDescription;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
-import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3x2fStack;
 import org.jspecify.annotations.NullMarked;
 import tictim.paraglider.api.ParagliderAPI;
 import tictim.paraglider.api.stamina.Stamina;
+import tictim.paraglider.client.ParagliderDebugInfo;
 import tictim.paraglider.client.render.state.StaminaWheelRenderState;
 import tictim.paraglider.client.settings.ExtraWheelAttachment;
-import tictim.paraglider.config.DebugCfg;
-import tictim.paraglider.contents.ParagliderTags;
 
 import java.text.DecimalFormat;
-import java.util.ArrayList;
-import java.util.List;
 
 import static net.minecraft.util.ARGB.alpha;
 import static tictim.paraglider.client.render.StaminaWheelConstants.*;
@@ -39,9 +35,9 @@ public abstract class StaminaWheelRenderer {
 	protected final StaminaWheelState mainWheel = new StaminaWheelState();
 	protected final StaminaWheelState extraWheel = new StaminaWheelState();
 
+	private long debugVersionCache = -1;
 	private boolean debug;
-	private @Nullable List<EffectTimer> debugAnims;
-	private @Nullable List<String> debugAnimNames;
+
 
 	/**
 	 * Draw stamina wheel with center at (x, y).
@@ -52,30 +48,33 @@ public abstract class StaminaWheelRenderer {
 		if (player == null) return;
 		this.debug = isDebugEnabled(player);
 
+		if (this.debug) {
+			ParagliderDebugInfo.resetStaminaWheelDebugData();
+		}
+
 		makeWheel(player, partialTicks);
-		extract(graphics, x, y, isDebugEnabled(player), extraWheelAttachment);
+		extract(graphics, x, y, this.debug, extraWheelAttachment);
+
+		if (this.debug) {
+			for (Float2IntMap.Entry e : this.mainWheel.segments().float2IntEntrySet()) {
+				ParagliderDebugInfo.pushStaminaWheelStop(e.getFloatKey(), e.getIntValue());
+			}
+		}
 
 		this.mainWheel.reset();
 		this.extraWheel.reset();
-
-		if (this.debug) {
-			this.debug = false;
-			if (this.debugAnims != null) this.debugAnims.clear();
-			if (this.debugAnimNames != null) this.debugAnimNames.clear();
-		}
 	}
 
-	// by default, holding a paraglider offhand enables stamina wheel debug info
 	protected boolean isDebugEnabled(Player player) {
-		return DebugCfg.get().debugPlayerMovement() && player.getOffhandItem().is(ParagliderTags.PARAGLIDERS);
+		var debugEntries = Minecraft.getInstance().debugEntries;
+		var version = debugEntries.getCurrentlyEnabledVersion();
+		if (this.debugVersionCache == version) return this.debug;
+		this.debugVersionCache = version;
+		return debugEntries.isCurrentlyEnabled(ParagliderDebugInfo.STAMINA_WHEEL);
 	}
 
 	protected void debugAnim(String name, EffectTimer anim) {
-		if (!this.debug) return;
-		if (this.debugAnims == null) this.debugAnims = new ArrayList<>();
-		if (this.debugAnimNames == null) this.debugAnimNames = new ArrayList<>();
-		this.debugAnims.add(anim);
-		this.debugAnimNames.add(name);
+		if (this.debug) ParagliderDebugInfo.pushStaminaWheelAnim(name, anim);
 	}
 
 	protected abstract void makeWheel(Player player, float partialTicks);
@@ -83,47 +82,6 @@ public abstract class StaminaWheelRenderer {
 	protected void extract(GuiGraphicsExtractor graphics,
 	                       float x, float y, boolean debug,
 	                       @Nullable ExtraWheelAttachment extraWheelAttachment) {
-		if (debug) {
-			Font font = Minecraft.getInstance().font;
-			int lines = 0;
-
-			if (this.debugAnimNames != null && this.debugAnims != null) {
-				for (int i = 0; i < this.debugAnimNames.size(); i++) {
-					String name = this.debugAnimNames.get(i);
-					EffectTimer anim = this.debugAnims.get(i);
-
-					graphics.text(font,
-							name + ": " + (anim.isActive() ? "active " + anim.activeDuration() : "inactive"),
-							20, 10 + font.lineHeight * lines++,
-							0xFFFFFFFF);
-				}
-			}
-
-			if (lines > 0) lines++;
-
-			int lineStart = lines;
-			int maxWidth = 0;
-
-			for (Float2IntMap.Entry e : this.mainWheel.segments().float2IntEntrySet()) {
-				float point = e.getFloatKey();
-				String segmentString = DEBUG.format(point) + ": ";
-
-				graphics.text(font, segmentString,
-						20, 10 + font.lineHeight * lines++,
-						0xFFFFFFFF);
-				maxWidth = Math.max(maxWidth, font.width(segmentString));
-			}
-
-			lines = lineStart;
-
-			for (Float2IntMap.Entry e : this.mainWheel.segments().float2IntEntrySet()) {
-				int color = e.getIntValue();
-				graphics.text(font, String.format("#%X", color),
-						20 + maxWidth, 10 + font.lineHeight * lines++,
-						ARGB.color(Math.max(255, alpha(color) * 2), color));
-			}
-		}
-
 		Matrix3x2fStack pose = graphics.pose();
 		pose.pushMatrix();
 		pose.translate(x, y, pose);
