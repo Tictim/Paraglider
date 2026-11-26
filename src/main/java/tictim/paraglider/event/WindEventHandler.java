@@ -10,8 +10,8 @@ import net.neoforged.neoforge.event.level.ChunkWatchEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import tictim.paraglider.network.ParagliderNetwork;
-import tictim.paraglider.wind.WindLevel;
 import tictim.paraglider.wind.WindChunk;
+import tictim.paraglider.wind.WindLevel;
 import tictim.paraglider.wind.WindLogic;
 
 import static tictim.paraglider.api.ParagliderAPI.MODID;
