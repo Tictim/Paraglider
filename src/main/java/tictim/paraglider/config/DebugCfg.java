@@ -9,12 +9,11 @@ public interface DebugCfg {
 		return ParagliderMod.instance().getDebugConfig();
 	}
 
-	boolean debugPlayerMovement();
-
 	boolean traceMovementPacket();
 	boolean traceVesselPacket();
 	boolean traceBargainPacket();
 	boolean traceWindPacket();
 
 	boolean verboseWindSourceLoading();
+	boolean verbosePlayerStateLoading();
 }

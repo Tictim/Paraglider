@@ -10,13 +10,13 @@ public class CommonConfig implements FeatureCfg, DebugCfg {
 	private final ModConfigSpec.BooleanValue enableStaminaVessels;
 	private final ModConfigSpec.BooleanValue enableVillageStructures;
 
-	private final ModConfigSpec.BooleanValue debugPlayerMovement;
 	private final ModConfigSpec.BooleanValue traceMovementPacket;
 	private final ModConfigSpec.BooleanValue traceVesselPacket;
 	private final ModConfigSpec.BooleanValue traceBargainPacket;
 	private final ModConfigSpec.BooleanValue traceWindPacket;
 
 	private final ModConfigSpec.BooleanValue verboseWindSourceLoading;
+	private final ModConfigSpec.BooleanValue verbosePlayerStateLoading;
 
 	public CommonConfig() {
 		ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -47,12 +47,12 @@ public class CommonConfig implements FeatureCfg, DebugCfg {
 		b.pop();
 
 		b.push("debug");
-		debugPlayerMovement = b.define("debugPlayerMovement", false);
 		traceMovementPacket = b.define("traceMovementPacket", false);
 		traceVesselPacket = b.define("traceVesselPacket", false);
 		traceBargainPacket = b.define("traceBargainPacket", false);
 		traceWindPacket = b.define("traceWindPacket", false);
 		verboseWindSourceLoading = b.define("verboseWindSourceLoading", false);
+		verbosePlayerStateLoading = b.define("verbosePlayerStateLoading", false);
 		b.pop();
 
 		spec = b.build();
@@ -71,9 +71,6 @@ public class CommonConfig implements FeatureCfg, DebugCfg {
 		return enableVillageStructures.get();
 	}
 
-	@Override public boolean debugPlayerMovement() {
-		return debugPlayerMovement.get();
-	}
 	@Override public boolean traceMovementPacket() {
 		return traceMovementPacket.get();
 	}
@@ -89,5 +86,8 @@ public class CommonConfig implements FeatureCfg, DebugCfg {
 
 	@Override public boolean verboseWindSourceLoading() {
 		return verboseWindSourceLoading.get();
+	}
+	@Override public boolean verbosePlayerStateLoading() {
+		return verbosePlayerStateLoading.get();
 	}
 }

@@ -219,8 +219,6 @@ public final class ParagliderUtils {
 	}
 
 	public static void printPlayerStates(PlayerStateMap stateMap, PlayerStateConnectionMap connectionMap) {
-		if (!DebugCfg.get().debugPlayerMovement()) return;
-
 		ParagliderMod.LOGGER.debug("All Player States: {} entries{}",
 				stateMap.states().size(),
 				stateMap.states().values().stream()

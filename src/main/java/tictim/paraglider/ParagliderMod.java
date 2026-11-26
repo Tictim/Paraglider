@@ -123,9 +123,11 @@ public class ParagliderMod {
 		NeoForge.EVENT_BUS.addListener((ServerAboutToStartEvent event) -> {
 			this.stateMapConfig.removeCallbacks();
 			this.stateMapConfig.reload(null);
-			ParagliderUtils.printPlayerStates(this.stateMapConfig.stateMap(), getPlayerConnectionMap());
+			if (DebugCfg.get().verbosePlayerStateLoading())
+				ParagliderUtils.printPlayerStates(this.stateMapConfig.stateMap(), getPlayerConnectionMap());
 			this.stateMapConfig.addCallback(stateMap -> {
-				ParagliderUtils.printPlayerStates(stateMap, getPlayerConnectionMap());
+				if (DebugCfg.get().verbosePlayerStateLoading())
+					ParagliderUtils.printPlayerStates(stateMap, getPlayerConnectionMap());
 				ParagliderNetwork.get().syncStateMapToAll(stateMap);
 			});
 		});
