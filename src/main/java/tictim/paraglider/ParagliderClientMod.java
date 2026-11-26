@@ -10,10 +10,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.client.event.RegisterConditionalItemModelPropertyEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
@@ -26,10 +23,7 @@ import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NullMarked;
 import org.lwjgl.sdl.SDLKeycode;
 import tictim.paraglider.api.ParagliderAPI;
-import tictim.paraglider.client.ParagliderGuiLayers;
-import tictim.paraglider.client.ParaglidingArmPose;
-import tictim.paraglider.client.ParaglidingItemProperty;
-import tictim.paraglider.client.WindParticleProvider;
+import tictim.paraglider.client.*;
 import tictim.paraglider.client.settings.ParagliderClientSettings;
 import tictim.paraglider.client.settings.ParagliderClientSettingsIO;
 import tictim.paraglider.contents.ParagliderTags;
@@ -84,7 +78,6 @@ public class ParagliderClientMod implements ParagliderMod.IClient {
 
 		eventBus.addListener((RegisterGuiLayersEvent event) -> {
 			event.registerAboveAll(ParagliderAPI.id("stamina_wheel"), ParagliderGuiLayers::staminaWheel);
-			event.registerAboveAll(ParagliderAPI.id("movement_debug"), ParagliderGuiLayers::movementDebug);
 		});
 
 		eventBus.addListener((RegisterRenderStateModifiersEvent event) -> {
@@ -106,6 +99,12 @@ public class ParagliderClientMod implements ParagliderMod.IClient {
 
 		eventBus.addListener((RegisterParticleProvidersEvent event) -> {
 			event.registerSpriteSet(WindParticleProvider.PARTICLE_TYPE, WindParticleProvider::new);
+		});
+
+		eventBus.addListener((RegisterDebugEntriesEvent event) -> {
+			event.register(ParagliderDebugInfo.MOVEMENT, ParagliderDebugInfo::movement);
+			event.register(ParagliderDebugInfo.VESSELS, ParagliderDebugInfo::vessels);
+			event.register(ParagliderDebugInfo.STAMINA_WHEEL, ParagliderDebugInfo::staminaWheel);
 		});
 
 		NeoForge.EVENT_BUS.addListener((ServerAboutToStartEvent event) -> this.syncedStateMap = null);
