@@ -45,7 +45,6 @@ import org.jspecify.annotations.NullMarked;
 import tictim.paraglider.api.ParagliderAPI;
 import tictim.paraglider.api.ParagliderItemCapability;
 import tictim.paraglider.api.stamina.Stamina;
-import tictim.paraglider.config.DebugCfg;
 import tictim.paraglider.config.FeatureCfg;
 import tictim.paraglider.contents.Contents;
 import tictim.paraglider.contents.ParagliderTags;

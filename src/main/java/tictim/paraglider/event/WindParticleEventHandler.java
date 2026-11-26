@@ -10,8 +10,8 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import tictim.paraglider.ParagliderUtils;
 import tictim.paraglider.client.WindParticleProvider;
 import tictim.paraglider.client.settings.ParagliderClientSettings;
-import tictim.paraglider.wind.WindLevel;
 import tictim.paraglider.wind.WindChunk;
+import tictim.paraglider.wind.WindLevel;
 import tictim.paraglider.wind.WindNode;
 
 import static tictim.paraglider.api.ParagliderAPI.MODID;
