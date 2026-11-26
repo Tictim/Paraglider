@@ -201,7 +201,7 @@ public final class ParagliderUtils {
 			ItemStack stack = inventory.getItem(i);
 			int consumption = consumptions.get(i);
 			// already consumed entirety of the stack, or not a valid input
-			if (consumption >= stack.getCount() || !ingredient.test(stack)) continue;
+			if (consumption >= stack.getCount() || !ingredient.ingredient().test(stack)) continue;
 			int amountToConsume = Math.min(amountLeft, stack.getCount() - consumption);
 			amountLeft -= amountToConsume;
 			consumptions.put(i, consumption + amountToConsume);
