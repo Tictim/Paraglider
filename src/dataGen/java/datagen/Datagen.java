@@ -4,6 +4,7 @@ import datagen.test.TestRecipeGen;
 import datagen.test.TestWindSourceGen;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableProvider;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -17,6 +18,8 @@ import static tictim.paraglider.api.ParagliderAPI.MODID;
 
 @EventBusSubscriber(modid = MODID)
 public class Datagen {
+	public static final String TEST_NAMESPACE = "paraglider_test";
+
 	@SubscribeEvent
 	public static void gatherData(GatherDataEvent.Client event) {
 		event.createProvider(ModelGen::new);
@@ -28,7 +31,7 @@ public class Datagen {
 
 	@SubscribeEvent
 	public static void gatherDataRegistry(GatherDataRegistryEntriesEvent event) {
-		var gather = event.gatherFor(MODID)
+		event.gatherFor(MODID)
 				.advancement(AdvancementGen::new)
 				.recipe(RecipeGen::new)
 				.lootTable(new LootTableProvider.SubProviderEntry(BlockLootTableGen::new, LootContextParamSets.BLOCK))
@@ -41,9 +44,13 @@ public class Datagen {
 		String paragliderTestDatagen = System.getenv("PARAGLIDER_TEST_DATAGEN");
 		if (paragliderTestDatagen != null && !paragliderTestDatagen.isEmpty()) {
 			ParagliderMod.LOGGER.info("Generating test datagen");
-
-			gather.recipe(TestRecipeGen::new);
-			gather.add(WindSourceRegistry.REGISTRY_KEY, TestWindSourceGen::run);
+			event.gatherFor(TEST_NAMESPACE)
+					.recipe(TestRecipeGen::new)
+					.add(WindSourceRegistry.REGISTRY_KEY, TestWindSourceGen::run);
 		}
+	}
+
+	public static Identifier testId(String path) {
+		return Identifier.fromNamespaceAndPath(TEST_NAMESPACE, path);
 	}
 }

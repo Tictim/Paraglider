@@ -1,5 +1,6 @@
 package datagen.test;
 
+import datagen.Datagen;
 import datagen.builder.StatueBargainBuilder;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.registries.Registries;
@@ -85,6 +86,6 @@ public class TestRecipeGen extends RecipeProvider {
 	}
 
 	private static ResourceKey<Recipe<?>> id(String id) {
-		return ResourceKey.create(Registries.RECIPE, ParagliderAPI.id(id));
+		return ResourceKey.create(Registries.RECIPE, Datagen.testId(id));
 	}
 }
