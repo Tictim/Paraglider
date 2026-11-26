@@ -2,6 +2,7 @@ package datagen;
 
 import datagen.test.TestRecipeGen;
 import datagen.test.TestWindSourceGen;
+import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
@@ -11,6 +12,8 @@ import static tictim.paraglider.api.ParagliderAPI.MODID;
 
 @EventBusSubscriber(modid = MODID)
 public class Datagen {
+	public static final String TEST_NAMESPACE = "paraglider_test";
+
 	@SubscribeEvent
 	public static void gatherData(GatherDataEvent.Client event) {
 		event.createProvider(ModelGen::new);
@@ -32,5 +35,9 @@ public class Datagen {
 			event.createProvider(TestRecipeGen.Runner::new);
 			event.createProvider(TestWindSourceGen::new);
 		}
+	}
+
+	public static Identifier testId(String path) {
+		return Identifier.fromNamespaceAndPath(TEST_NAMESPACE, path);
 	}
 }

@@ -53,7 +53,14 @@ runs {
 
     clientData {
         modSource sourceSets.dataGen
-        arguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+        arguments.addAll '--mod', project.mod_id, '--all',
+                '--output', file('src/generated/resources/').getAbsolutePath(),
+                '--existing', file('src/main/resources/').getAbsolutePath()
+    }
+
+    clientDataTest {
+        run 'clientData'
+        environmentVariables.put('PARAGLIDER_TEST_DATAGEN', 'yes')
     }
 }
 

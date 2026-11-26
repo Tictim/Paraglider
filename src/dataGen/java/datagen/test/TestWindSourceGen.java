@@ -1,5 +1,6 @@
 package datagen.test;
 
+import datagen.Datagen;
 import datagen.builder.WindSourceBuilder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -11,7 +12,6 @@ import tictim.paraglider.wind.WindSource;
 import java.util.concurrent.CompletableFuture;
 
 import static tictim.paraglider.api.ParagliderAPI.MODID;
-import static tictim.paraglider.api.ParagliderAPI.id;
 
 @NullMarked
 public class TestWindSourceGen extends JsonCodecProvider<WindSource> {
@@ -23,18 +23,18 @@ public class TestWindSourceGen extends JsonCodecProvider<WindSource> {
 		new WindSourceBuilder()
 				.blocks(Blocks.MAGMA_BLOCK)
 				.height(3)
-				.save(this, id("test/magma"));
+				.save(this, Datagen.testId("test/magma"));
 
 		new WindSourceBuilder()
 				.blocks(Blocks.LAVA)
 				.blocks(Blocks.LAVA_CAULDRON)
 				.height(5)
-				.save(this, id("test/lava"));
+				.save(this, Datagen.testId("test/lava"));
 
 		new WindSourceBuilder()
 				.blocks(Blocks.GLOWSTONE)
 				.height(1)
-				.save(this, id("test/glowstone"));
+				.save(this, Datagen.testId("test/glowstone"));
 	}
 
 	@Override public String getName() {
