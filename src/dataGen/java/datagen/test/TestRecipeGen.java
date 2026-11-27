@@ -14,7 +14,6 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.Blocks;
 import org.jspecify.annotations.NullMarked;
-import tictim.paraglider.api.ParagliderAPI;
 import tictim.paraglider.api.bargain.ParagliderBargainTypes;
 
 import java.util.concurrent.CompletableFuture;
