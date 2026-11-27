@@ -5,7 +5,7 @@
       "condition": "minecraft:entity_properties",
       "entity": "this",
       "predicate": {
-        "type": "minecraft:elder_guardian"
+        "minecraft:entity_type": "minecraft:elder_guardian"
       }
     },
     {
