@@ -18,6 +18,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
+import net.minecraft.world.effect.MobEffectUtil;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -246,22 +247,36 @@ public final class ParagliderUtils {
 	}
 
 	public static boolean canBreatheUnderwater(Player player) {
-		var canBreathe = player.getFluidInteraction().isInFluidMatching(player,
-				(p, f, _) -> f.getIsWaterLike() && !p.canDrownInFluidType(f));
-		if (canBreathe) return true;
+		// effect-based water breathing grants passive stamina gen
+		if (MobEffectUtil.hasWaterBreathing(player)) return true;
 
-		if (player.onGround() && player.level()
-				.getBlockState(new BlockPos((int)player.getX(), (int)player.getEyeY(), (int)player.getZ()))
-				.is(Blocks.BUBBLE_COLUMN)) return true;
+		// check if player can actually drown
+		var canDrown = player.getFluidInteraction().isInFluidMatching(player,
+				(p, f, _) -> p.canDrownInFluidType(f));
+		if (!canDrown) return true;
 
-		var enchantments = player.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+		// the actual breathing effect is only applied when bubble column is at the eye position
+		// the logic extends check to below to make stalling on water surface with bubble column
+		// a more reliable method of stamina replenishment
+		Level level = player.level();
+		BlockPos eyePos = BlockPos.containing(player.getX(), player.getEyeY(), player.getZ());
+		if (level.getBlockState(eyePos).is(Blocks.BUBBLE_COLUMN) ||
+				level.getBlockState(eyePos.below()).is(Blocks.BUBBLE_COLUMN) ||
+				level.getBlockState(eyePos.below(2)).is(Blocks.BUBBLE_COLUMN)) return true;
 
-		if (player.shouldTakeDrowningDamage()) return false;
+		// otherwise check for equipment, only when they are not depleted of air
+		if (player.getAirSupply() > 0) {
+			ItemStack head = player.getItemBySlot(EquipmentSlot.HEAD);
+			if (!head.isEmpty()) {
+				if (head.getItem() == Items.TURTLE_HELMET) return true;
 
-		ItemStack head = player.getItemBySlot(EquipmentSlot.HEAD);
-		if (!head.isEmpty()) {
-			if (head.getItem() == Items.TURTLE_HELMET) return true;
-			else if (head.getEnchantmentLevel(enchantments.getOrThrow(Enchantments.RESPIRATION)) > 0) return true;
+				var respiration = player.registryAccess().
+						lookupOrThrow(Registries.ENCHANTMENT)
+						.getOrThrow(Enchantments.RESPIRATION);
+				if (head.getEnchantmentLevel(respiration) > 0) return true;
+			}
+
+			// TODO custom equipment checks via plugin or something?
 		}
 
 		return false;
